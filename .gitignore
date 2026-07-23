@@ -1,0 +1,45 @@
+# Local configuration and secrets
+config/local.psd1
+config/*.local.psd1
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.pfx
+*.p12
+credentials*
+secrets*
+
+# Runtime data
+logs/
+data/
+chroma-data/
+searxng-data/
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.log
+
+# Models and binaries
+*.gguf
+*.safetensors
+*.bin
+*.onnx
+*.engine
+*.exe
+*.dll
+*.zip
+*.7z
+*.tar
+*.gz
+
+# Editor / operating-system files
+.idea/
+.vscode/
+*.user
+*.suo
+Thumbs.db
+Desktop.ini
+.DS_Store
