@@ -9,7 +9,7 @@
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Validate](https://github.com/xdCloudy/odysseus-turboquant-windows/actions/workflows/validate.yml/badge.svg)](https://github.com/xdCloudy/odysseus-turboquant-windows/actions/workflows/validate.yml)
 
-[Quick start](#quick-start) · [Configuration](docs/CONFIGURATION.md) · [Troubleshooting](docs/TROUBLESHOOTING.md) · [Security](SECURITY.md)
+[Quick start](#quick-start) · [Windows LLM patch](docs/WINDOWS-LLM-PATCH.md) · [Configuration](docs/CONFIGURATION.md) · [Troubleshooting](docs/TROUBLESHOOTING.md) · [Security](SECURITY.md)
 
 </div>
 
@@ -34,6 +34,7 @@ The launcher can:
 - start or reuse a loopback-only model API;
 - verify a normal model response;
 - verify a native PowerShell function call;
+- optionally patch Odysseus so agent commands and model guidance are Windows-native;
 - start Odysseus from its Python virtual environment;
 - wait for health/readiness;
 - prevent accidental duplicate services;
@@ -67,7 +68,8 @@ Set-Location .\odysseus-turboquant-windows
 
 ```powershell
 powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass `
-  -File .\scripts\Initialize-Config.ps1
+  -File .\scripts\Initialize-Config.ps1 `
+  -ApplyWindowsPatch
 ```
 
 The setup asks for three paths:
@@ -77,6 +79,8 @@ The setup asks for three paths:
 3. your GGUF model.
 
 It writes `config\local.psd1`, generates a random local API key, and never prints that key. The file is ignored by Git.
+
+`-ApplyWindowsPatch` also applies the repository's [reversible Windows LLM patch](docs/WINDOWS-LLM-PATCH.md) to the selected Odysseus source checkout. It makes both model-facing guidance and command execution PowerShell-aware. Omit the switch if your Odysseus fork already provides equivalent native Windows handling.
 
 ### 4. Configure Odysseus
 
@@ -122,6 +126,18 @@ Run the repository safety check:
 .\scripts\Test-RepositorySafety.ps1
 ```
 
+Check or remove the Odysseus Windows patch:
+
+```powershell
+.\scripts\Set-OdysseusWindowsLlmPatch.ps1 `
+  -OdysseusDirectory 'C:\path\to\odysseus' `
+  -Action Status
+
+.\scripts\Set-OdysseusWindowsLlmPatch.ps1 `
+  -OdysseusDirectory 'C:\path\to\odysseus' `
+  -Action Remove
+```
+
 ## Safe defaults
 
 - All four service ports bind to `127.0.0.1`.
@@ -165,8 +181,11 @@ docs/
   TROUBLESHOOTING.md
 scripts/
   Initialize-Config.ps1
+  Set-OdysseusWindowsLlmPatch.ps1
   Start-OdysseusTurboQuant.ps1
   Test-RepositorySafety.ps1
+tests/
+  Test-WindowsLlmPatch.ps1
 ```
 
 ## Important notes

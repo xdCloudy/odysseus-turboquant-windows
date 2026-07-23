@@ -35,3 +35,7 @@ jobs:
       - name: Scan repository for local state and common secrets
         shell: powershell
         run: .\scripts\Test-RepositorySafety.ps1
+
+      - name: Test the Windows LLM patch lifecycle
+        shell: powershell
+        run: .\tests\Test-WindowsLlmPatch.ps1

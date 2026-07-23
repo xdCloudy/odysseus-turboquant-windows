@@ -2,6 +2,7 @@
 [CmdletBinding()]
 param(
     [string]$OutputPath,
+    [switch]$ApplyWindowsPatch,
     [switch]$Force
 )
 
@@ -143,11 +144,25 @@ $outputDirectory = Split-Path -Parent $OutputPath
 New-Item -ItemType Directory -Path $outputDirectory -Force | Out-Null
 Set-Content -LiteralPath $OutputPath -Value $content -Encoding UTF8
 
+if ($ApplyWindowsPatch) {
+    Write-Host ''
+    Write-Host 'Installing the reversible Windows LLM compatibility patch...' -ForegroundColor Cyan
+    & (Join-Path $PSScriptRoot 'Set-OdysseusWindowsLlmPatch.ps1') `
+        -OdysseusDirectory $odysseusDirectory `
+        -Action Install
+}
+
 Write-Host ''
 Write-Host "Created: $OutputPath" -ForegroundColor Green
 Write-Host 'A random local API key was generated and stored there. It was not printed.'
 Write-Host ''
 Write-Host 'Next:'
-Write-Host '  1. Add the matching model endpoint in Odysseus Settings.'
-Write-Host '  2. Copy the safe values from config\odysseus.env.example into Odysseus .env.'
-Write-Host '  3. Run .\scripts\Start-OdysseusTurboQuant.ps1 -LeaveRunning'
+if (-not $ApplyWindowsPatch) {
+    Write-Host '  1. Optionally run Set-OdysseusWindowsLlmPatch.ps1 (see docs\WINDOWS-LLM-PATCH.md).'
+}
+else {
+    Write-Host '  1. The Windows LLM patch is installed; the launcher will restart Odysseus.'
+}
+Write-Host '  2. Add the matching model endpoint in Odysseus Settings.'
+Write-Host '  3. Copy the safe values from config\odysseus.env.example into Odysseus .env.'
+Write-Host '  4. Run .\scripts\Start-OdysseusTurboQuant.ps1 -LeaveRunning'

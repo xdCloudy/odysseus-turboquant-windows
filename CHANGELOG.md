@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0 - 2026-07-23
+
+- Added a reversible, guarded Windows LLM compatibility patcher for Odysseus.
+- Added native PowerShell execution for foreground, background, and shell-service commands on Windows.
+- Added Windows runtime guidance and PowerShell aliases for local models.
+- Integrated optional patch installation into the configuration wizard.
+
 ## 1.0.0 - 2026-07-23
 
 - Added interactive ignored-config generator.
