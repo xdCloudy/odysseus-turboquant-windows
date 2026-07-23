@@ -21,8 +21,11 @@ git clone https://github.com/xdCloudy/odysseus-turboquant-windows.git
 Set-Location .\odysseus-turboquant-windows
 
 powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass `
-  -File .\scripts\Initialize-Config.ps1
+  -File .\scripts\Initialize-Config.ps1 `
+  -ApplyWindowsPatch
 ```
+
+The optional switch installs the reversible [Windows LLM patch](WINDOWS-LLM-PATCH.md). Omit it when the Odysseus checkout already has native PowerShell execution and Windows runtime guidance.
 
 Copy the safe overlay values from `config\odysseus.env.example` into the `.env` in your Odysseus checkout.
 
